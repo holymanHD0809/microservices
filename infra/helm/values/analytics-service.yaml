@@ -1,0 +1,8 @@
+fullnameOverride: analytics-service
+image:
+  repository: ghcr.io/${REPO_OWNER}/analytics-service
+  tag: latest
+service:
+  port: 3007
+
+

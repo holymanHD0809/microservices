@@ -1,0 +1,106 @@
+services:
+  api-gateway:
+    build: ./services/api-gateway
+    image: ecommerce/api-gateway:dev
+    ports:
+      - "8080:8080"
+    depends_on:
+      - user-service
+      - product-service
+      - cart-service
+      - order-service
+      - payment-service
+      - notification-service
+      - analytics-service
+
+  user-service:
+    build: ./services/user-service
+    image: ecommerce/user-service:dev
+    environment:
+      - PORT=3001
+      - LOG_LEVEL=info
+    ports:
+      - "3001:3001"
+
+  product-service:
+    build: ./services/product-service
+    image: ecommerce/product-service:dev
+    environment:
+      - PORT=3002
+      - LOG_LEVEL=info
+    ports:
+      - "3002:3002"
+
+  cart-service:
+    build: ./services/cart-service
+    image: ecommerce/cart-service:dev
+    environment:
+      - PORT=3003
+      - LOG_LEVEL=info
+    ports:
+      - "3003:3003"
+
+  order-service:
+    build: ./services/order-service
+    image: ecommerce/order-service:dev
+    environment:
+      - PORT=3004
+      - LOG_LEVEL=info
+    ports:
+      - "3004:3004"
+
+  payment-service:
+    build: ./services/payment-service
+    image: ecommerce/payment-service:dev
+    environment:
+      - PORT=3005
+      - LOG_LEVEL=info
+    ports:
+      - "3005:3005"
+
+  notification-service:
+    build: ./services/notification-service
+    image: ecommerce/notification-service:dev
+    environment:
+      - PORT=3006
+      - LOG_LEVEL=info
+    ports:
+      - "3006:3006"
+
+  analytics-service:
+    build: ./services/analytics-service
+    image: ecommerce/analytics-service:dev
+    environment:
+      - PORT=3007
+      - LOG_LEVEL=info
+    ports:
+      - "3007:3007"
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.3
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+
+

@@ -1,0 +1,8 @@
+fullnameOverride: payment-service
+image:
+  repository: ghcr.io/${REPO_OWNER}/payment-service
+  tag: latest
+service:
+  port: 3005
+
+

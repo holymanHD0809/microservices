@@ -1,0 +1,8 @@
+fullnameOverride: user-service
+image:
+  repository: ghcr.io/${REPO_OWNER}/user-service
+  tag: latest
+service:
+  port: 3001
+
+

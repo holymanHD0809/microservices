@@ -1,0 +1,8 @@
+fullnameOverride: notification-service
+image:
+  repository: ghcr.io/${REPO_OWNER}/notification-service
+  tag: latest
+service:
+  port: 3006
+
+

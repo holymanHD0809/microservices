@@ -1,0 +1,8 @@
+fullnameOverride: product-service
+image:
+  repository: ghcr.io/${REPO_OWNER}/product-service
+  tag: latest
+service:
+  port: 3002
+
+

@@ -1,0 +1,8 @@
+fullnameOverride: order-service
+image:
+  repository: ghcr.io/${REPO_OWNER}/order-service
+  tag: latest
+service:
+  port: 3004
+
+

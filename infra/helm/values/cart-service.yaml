@@ -1,0 +1,8 @@
+fullnameOverride: cart-service
+image:
+  repository: ghcr.io/${REPO_OWNER}/cart-service
+  tag: latest
+service:
+  port: 3003
+
+
